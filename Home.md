@@ -193,8 +193,10 @@ If you want to show a text only to users of a custom role, use the option `custo
 For example:
 
 ```text
-[private role="custom" custom_role="designers"]Text for Designers group[/private]
+[private role="custom" custom_role="designers"]Text for Designers group.[/private]
 ```
+
+Please, note that texts for custom roles can be read only by users of that role. So, for example, a user of the Administrator role cannot read texts for Designers role if that user is not part of Designers role.
 
 ### [reverse] Reverse the logic of hiding text
 
