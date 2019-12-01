@@ -54,13 +54,13 @@ As of version 6.0 you can use custom roles.
 The shortcode is `private`:
 
 ```text
-[private {options}]
+[private {options}]Text[/private]
 ```
 
-There is another shortcode available, that can be used in case `private` is already taken by another plugin:
+There is another shortcode available `ubn_private`, that can be used in case `private` is already taken by another plugin:
 
 ```text
-[ubn_private {options}]
+[ubn_private {options}]Text[/private]
 ```
 
 ## The shortcode options
