@@ -192,6 +192,8 @@ For example:
 
 `[private role="none" recipient="alice,bob,charlie" reverse=1]We all read this message while Alice, Bob, and Charlie can't read it![/private]`
 
+This shortcode will show the text to all users, excluding Alice, Bob, and Charlie (which cannot read the text).
+
 ### [align] Align style
 
 Accepted arguments:
