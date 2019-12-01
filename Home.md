@@ -1,6 +1,4 @@
-# Home
-
-Welcome to the private-content wiki!
+# Private Content
 
 Private Content is a plugin for WordPress that displays a portion of a post/page content only to users of a specific role or to a single or multiple users.
 
@@ -10,7 +8,7 @@ The action is performed using a shortcode, for example:
 [private role="administrator"]Text for administrators[/private]
 ```
 
-* [Home](#home)
+* [Private Content](#private-content)
   * [Description](#description)
   * [The shortcode options](#the-shortcode-options)
     * [Available options for the shortcode](#available-options-for-the-shortcode)
