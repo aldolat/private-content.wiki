@@ -353,11 +353,11 @@ These capabilities will be removed when the plugin is uninstalled using the usua
 
 * `ubn_private_align_style` - Filters the style string. An example of a string is:
 
-```html
-style="text-align: left;"
+```php
+$align_style = ' style="text-align: justify;"';
 ```
 
-Please note the leading space.
+Please note the leading space before `style=`.
 
 * `ubn_private_containers` - Filters the array containing the HTML container for the private and alternate text. 
 
