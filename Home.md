@@ -16,7 +16,9 @@ The action is performed using a shortcode, for example:
     * [[role] Display a text portion to a certain role](#role-display-a-text-portion-to-a-certain-role)
       * [Text only for specific roles excluding other roles](#text-only-for-specific-roles-excluding-other-roles)
       * [[recipient] Text only for a specific user or multiple users](#recipient-text-only-for-a-specific-user-or-multiple-users)
-      * [[custom_role] Display a text portion to a custom role](#custom_role-display-a-text-portion-to-a-custom-role)
+      * [[custom_role] Display a text portion to a custom role or multiple roles](#custom_role-display-a-text-portion-to-a-custom-role-or-multiple-roles)
+        * [Single custom role](#single-custom-role)
+        * [Multiple custom roles](#multiple-custom-roles)
     * [[reverse] Reverse the logic of hiding text](#reverse-reverse-the-logic-of-hiding-text)
     * [[align] Align style](#align-align-style)
     * [[alt] Alternate text for excluded users](#alt-alternate-text-for-excluded-users)
@@ -93,6 +95,7 @@ Accepted arguments:
 * `visitor-only`
 * `none`
 * `custom`
+* `custom-only`
 
 Display this text to Administrators:
 
@@ -160,6 +163,12 @@ Display this text to Visitors only:
 [private role="visitor-only"]Text for Visitors only[/private]
 ```
 
+Display this text to Designers only (Designers is a custom role created by the user):
+
+```text
+[private role="custom-only" custom_role="designers"]Text for Designers only[/private]
+```
+
 #### [recipient] Text only for a specific user or multiple users
 
 Accepted arguments:
@@ -182,11 +191,14 @@ You can use a comma separated list of usernames to target certain users:
 
 Change `login-name1`, `login-name2`, and `login-name3` with the correct login names of the target users.
 
-#### [custom_role] Display a text portion to a custom role
+#### [custom_role] Display a text portion to a custom role or multiple roles
 
 Accepted arguments:
 
 * the custom role
+* the custom roles, comma separated
+
+##### Single custom role
 
 If you want to show a text only to users of a custom role, use the option `custom_role`.
 
@@ -196,7 +208,45 @@ For example:
 [private role="custom" custom_role="designers"]Text for Designers group.[/private]
 ```
 
-Please, note that texts for custom roles can be read only by users of that role. So, for example, a user of the Administrator role cannot read texts for Designers role if that user is not part of Designers role.
+Please, note that texts for custom roles can be read also by Administrators. To avoid this, use the `role="custom-only"` option, followed by the name of the custom role.
+
+For example:
+
+```text
+[private role="custom-only" custom_role="designers"]Text for Designers only[/private]
+```
+
+##### Multiple custom roles
+
+If you want to show a text to multiple roles, you can enter them separated by a comma. For example:
+
+```text
+[private role="custom" custom_role="designers,engineers"]Text for Designers and Engineers groups.[/private]
+```
+
+You can mix custom roles and standard WordPress roles, with a caveat.
+
+For example:
+
+```text
+[private role="custom" custom_role="designers,engineers,author"]Text for Designers, Engineers, and Authors group.[/private]
+```
+
+As you can see, Designers and Engineers are custom roles, while Author is a standard WordPress role. In the above example, Administrator will read the private text. Even in this case, as wrote before, you can use the `role="custom-only"` option to avoid Administrators can read the private text:
+
+```text
+[private role="custom-only" custom_role="designers,engineers,author"]Text for Designers, Engineers, and Authors group.[/private]
+```
+
+A note about using standard WordPress roles with `role=custom` option. 
+
+If you use the standard WordPress roles in the `custom_role` option, you expect that a higher role can read the private text for lowers roles, i.e. a text for Authors should be read by Editors. Actually Editors won't read that text. This is normal, because the option `role="custom"` follows a path different than standard WordPress role management. For example, this shortcode:
+
+```text
+[private role="custom" custom_role="designers,engineers,author"]Text for Designers, Engineers, and Authors group.[/private]
+```
+
+will be read by Designers, Engineers, Authors, and Administrators, but not by Editors (even if Editors is a higher role that Author).
 
 ### [reverse] Reverse the logic of hiding text
 
