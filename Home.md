@@ -239,9 +239,9 @@ As you can see, Designers and Engineers are custom roles, while Author is a stan
 [private role="custom-only" custom_role="designers,engineers,author"]Text for Designers, Engineers, and Authors group.[/private]
 ```
 
-A note about using standard WordPress roles with `role=custom` option. 
+A note about using standard WordPress roles with `role=custom` option.
 
-If you use the standard WordPress roles in the `custom_role` option, you expect that a higher role can read the private text for lowers roles, i.e. a text for Authors should be read by Editors. Actually Editors won't read that text. This is normal, because the option `role="custom"` follows a path different than standard WordPress role management. For example, this shortcode:
+If you use a standard WordPress role with the `custom_role` option, you expect that a higher role can read the private text for lowers roles, i.e. a text for Author role should be read by Editor role (which is a role higher that Author). Actually, Editor role won't read that text. This is normal, because the option `role="custom"` follows a path different than standard WordPress role management. It's like you'd use a `role-only` option, in our example a `role="author-only"` option. For example, this shortcode:
 
 ```text
 [private role="custom" custom_role="designers,engineers,author"]Text for Designers, Engineers, and Authors group.[/private]
@@ -359,7 +359,7 @@ $align_style = ' style="text-align: justify;"';
 
 Please note the leading space before `style=`.
 
-* `ubn_private_containers` - Filters the array containing the HTML container for the private and alternate text. 
+* `ubn_private_containers` - Filters the array containing the HTML container for the private and alternate text.
 
 An example is:
 
