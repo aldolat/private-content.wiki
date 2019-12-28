@@ -290,9 +290,23 @@ You can also exclude multiple roles. For example:
 
 ### The Administrator role
 
-The Administrator role is a special role in this plugin. This role can always read the hidden texts, unless a `{role}-only` or a `custom-only` or a `none` (with `recipient`) option has been used.
+The Administrator role is a special role in this plugin. This role can always read the hidden texts, unless one of these options has been used:
 
-For example, let's say that the role Designers has been excluded from reading a hidden text. If an Administrator is reading that page and he has also the Designers role, he will read the hidden text.
+* a `{role}-only` option;
+* a `none` (with `recipient`) option;
+* a `custom-only` option.
+
+For example, let's say that the role Designers has been excluded from reading a hidden text. If an Administrator is reading that page and he has also the Designers role, he will read the hidden text. In the following example, Administrator (which has the Designer role too) can read the hidden text:
+
+`[private role="custom" custom_role="designers" reverse=1]Text for all roles, excluding Designers role.[/private]`
+
+In the following examples, instead, Administrators cannot read the hidden texts:
+
+`[private role="author-only"]Private note for Author.[/private]`
+
+`[private role="none" recipient="john"]Private note for John.[/private]`
+
+`[private role="custom-only" custom_role="engineers"]Private note for Engineers role.[/private]`
 
 ### [align] Align style
 
