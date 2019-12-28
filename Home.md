@@ -21,7 +21,8 @@ The action is performed using a shortcode, for example:
         * [Multiple custom roles](#multiple-custom-roles)
     * [[reverse] Reverse the logic of hiding text](#reverse-reverse-the-logic-of-hiding-text)
       * [Use of the &quot;reverse&quot; option for single users](#use-of-the-quotreversequot-option-for-single-users)
-    * [Use of the &quot;reverse&quot; option for roles](#use-of-the-quotreversequot-option-for-roles)
+      * [Use of the &quot;reverse&quot; option for roles](#use-of-the-quotreversequot-option-for-roles)
+    * [The Administrator role](#the-administrator-role)
     * [[align] Align style](#align-align-style)
     * [[alt] Alternate text for excluded users](#alt-alternate-text-for-excluded-users)
     * [[container] The HTML container for the text](#container-the-html-container-for-the-text)
@@ -275,7 +276,7 @@ For example:
 
 This shortcode will show the text to all users, excluding Alice, Bob, and Charlie (which cannot read the text).
 
-### Use of the "reverse" option for roles
+#### Use of the "reverse" option for roles
 
 You can use the `reverse` option also when using roles. In this case you will not use the `recipient` option, but simply in this way:
 
@@ -286,6 +287,12 @@ With this shortcode, all users will read the private message, while Designers wi
 You can also exclude multiple roles. For example:
 
 `[private role="custom" custom_role="designers, engineers, author" reverse=1 alt="You can't read hidden texts because you are part of Designers and/or Engineers and/or Author roles"]Text for all roles, excluding Designers, Engineers, and Author roles.[/private]`
+
+### The Administrator role
+
+The Administrator role is a special role in this plugin. This role can always read the hidden texts, unless a `{role}-only` or a `custom-only` or a `none` (with `recipient`) option has been used.
+
+For example, let's say that the role Designers has been excluded from reading a hidden text. If an Administrator is reading that page and he has also the Designers role, he will read the hidden text.
 
 ### [align] Align style
 
