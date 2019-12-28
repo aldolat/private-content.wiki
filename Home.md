@@ -20,6 +20,8 @@ The action is performed using a shortcode, for example:
         * [Single custom role](#single-custom-role)
         * [Multiple custom roles](#multiple-custom-roles)
     * [[reverse] Reverse the logic of hiding text](#reverse-reverse-the-logic-of-hiding-text)
+      * [Use of the &quot;reverse&quot; option for single users](#use-of-the-quotreversequot-option-for-single-users)
+    * [Use of the &quot;reverse&quot; option for roles](#use-of-the-quotreversequot-option-for-roles)
     * [[align] Align style](#align-align-style)
     * [[alt] Alternate text for excluded users](#alt-alternate-text-for-excluded-users)
     * [[container] The HTML container for the text](#container-the-html-container-for-the-text)
@@ -263,6 +265,8 @@ Accepted arguments:
 
 * `1` - Activate the reverse option
 
+#### Use of the "reverse" option for single users
+
 If you want to show a text to all users but not to some, activate the option `reverse`, so that users added in the `recipient` option will not read the note.
 
 For example:
@@ -270,6 +274,18 @@ For example:
 `[private role="none" recipient="alice,bob,charlie" reverse=1]We all read this message while Alice, Bob, and Charlie can't read it![/private]`
 
 This shortcode will show the text to all users, excluding Alice, Bob, and Charlie (which cannot read the text).
+
+### Use of the "reverse" option for roles
+
+You can use the `reverse` option also when using roles. In this case you will not use the `recipient` option, but simply in this way:
+
+`[private role="custom" custom_role="designers" reverse=1]Text for all roles, excluding Designers.[/private]`
+
+With this shortcode, all users will read the private message, while Designers will be excluded. If you define al alternate message with `alt` option, Designers will read the alternate message only.
+
+You can also exclude multiple roles. For example:
+
+`[private role="custom" custom_role="designers, engineers, author" reverse=1 alt="You can't read hidden texts because you are part of Designers and/or Engineers and/or Author roles"]Text for all roles, excluding Designers, Engineers, and Author roles.[/private]`
 
 ### [align] Align style
 
