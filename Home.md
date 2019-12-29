@@ -309,11 +309,13 @@ You can use the `reverse` option also when using roles. In this case you will no
 
 `[private role="custom" custom_role="designers" reverse=1]Text for all roles, excluding Designers.[/private]`
 
-With this shortcode, all users will read the private message, while Designers will be excluded. If you define al alternate message with `alt` option, Designers will read the alternate message only.
+With this shortcode, all users will read the private message, while Designers will be excluded. If you define an alternate message with `alt` option, Designers will read the alternate message only.
 
 You can also exclude multiple roles. For example:
 
 `[private role="custom" custom_role="designers, engineers, author" reverse=1 alt="You can't read hidden texts because you are part of Designers and/or Engineers and/or Author roles"]Text for all roles, excluding Designers, Engineers, and Author roles.[/private]`
+
+Take note that Administrators will read the hidden text, even if the current Administrator has also one or more of the excluded roles. See the next paragraph for more information and also the [table above](#role-display-a-text-portion-to-a-certain-role).
 
 ### The Administrator role
 
