@@ -14,6 +14,7 @@ The action is performed using a shortcode, for example:
   * [The shortcode options](#the-shortcode-options)
     * [Available options for the shortcode](#available-options-for-the-shortcode)
     * [[role] Display a text portion to a certain role](#role-display-a-text-portion-to-a-certain-role)
+      * [Examples](#examples)
       * [Text only for specific roles excluding other roles](#text-only-for-specific-roles-excluding-other-roles)
       * [[recipient] Text only for a specific user or multiple users](#recipient-text-only-for-a-specific-user-or-multiple-users)
       * [[custom_role] Display a text portion to a custom role or multiple roles](#custom_role-display-a-text-portion-to-a-custom-role-or-multiple-roles)
@@ -104,10 +105,32 @@ Accepted arguments:
 * `contributor-only`
 * `subscriber`
 * `subscriber-only`
-* `visitor-only`
+* `visitor` or `visitor-only` (they are equivalent)
 * `none`
 * `custom`
 * `custom-only`
+
+Let's see in detail.
+
+| Role                       | Result                                                                                                                                                                                           |
+|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `administrator`            | The hidden text is shown to Administrators.                                                                                                                                                      |
+| `editor`                   | The hidden text is shown to Editors and Administrators.                                                                                                                                          |
+| `administrator`            | The hidden text is shown to Administrators.                                                                                                                                                      |
+| `editor`                   | The hidden text is shown to Editors and Administrators.                                                                                                                                          |
+| `editor-only`              | The hidden text is shown to Editors only.                                                                                                                                                        |
+| `author`                   | The hidden text is shown to Authors, Editors, Administrators.                                                                                                                                    |
+| `author-only`              | The hidden text is shown to Authors only.                                                                                                                                                        |
+| `contributor`              | The hidden text is shown to Contributors, Authors, Editors, Administrators.                                                                                                                      |
+| `contributor-only`         | The hidden text is shown to Contributors only.                                                                                                                                                   |
+| `subscriber`               | The hidden text is shown to Subscribers, Contributors, Authors, Editors, Administrators.                                                                                                         |
+| `subscriber-only`          | The hidden text is shown to Subscribers only.                                                                                                                                                    |
+| `visitor` / `visitor-only` | The hidden text is shown only to non-logged-in users. **Administrators can read the hidden text.**                                                                                               |
+| `none`                     | When used, it is mandatory to use also the `recipient` option. The hidden text is shown only to users in the `recipient` list. Administrators cannot read the hidden text.                       |
+| `custom`                   | When used, it is mandatory to use also the `custom_role` option. The hidden text is shown only to users that have a role in the `custom_role` list. **Administrators can read the hidden text.** |
+| `custom-only`              | When used, it is mandatory to use also the `custom_role` option. The hidden text is shown only to users that have a role in the `custom_role` list. Administrators cannot read the hidden text.  |
+
+#### Examples
 
 Display this text to Administrators:
 
@@ -173,6 +196,12 @@ Display this text to Visitors only:
 
 ```text
 [private role="visitor-only"]Text for Visitors only[/private]
+```
+
+or the equivalent shortcode:
+
+```text
+[private role="visitor"]Text for Visitors only[/private]
 ```
 
 Display this text to Designers only (Designers is a custom role created by the user):
@@ -292,7 +321,7 @@ You can also exclude multiple roles. For example:
 
 The Administrator role is a special role in this plugin. This role can always read the hidden texts, unless one of these options has been used:
 
-* a `{role}-only` option;
+* a `{role}-only` option (excluding `visitor` and `visitor-only`);
 * a `none` (with `recipient`) option;
 * a `custom-only` option.
 
