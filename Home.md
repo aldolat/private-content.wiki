@@ -255,6 +255,12 @@ For example:
 [private role="custom-only" custom_role="designers"]Text for Designers only[/private]
 ```
 
+The option `role=custom` can be used also for the WordPress standard roles, for example:
+
+`[private role="custom" custom_role="author"]Text for role Author.[/private]`
+
+In this case, Authors will read the private text, but higher roles (such as Editors) will not read it. It is like using a role-only option. Anyway, Administrators will read it. For more information, see the [paragraph below](#multiple-custom-roles).
+
 ##### Multiple custom roles
 
 If you want to show a text to multiple roles, you can enter them separated by a comma. For example:
