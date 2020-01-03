@@ -293,6 +293,15 @@ Accepted arguments:
 
 * `1` - Activate the reverse option
 
+The option `reverse=1` is used when you want to hide a private text to some users or to some custom roles. Since it would be uncomfortable to add a lot of users/group in the shortcode, it is more convenient to tell the plugin to show the private text to all users/groups and hide it to some.
+
+The `reverse` option is available only with the following options:
+
+* single users: `role=none`, adding also the `recipient` option and the `reverse`;
+* custom roles: `role=custom`, adding also the `custom_role` option and the `reverse`.
+
+See here below the two cases.
+
 #### Use of the "reverse" option for single users
 
 If you want to show a text to all users but not to some, activate the option `reverse`, so that users added in the `recipient` option will not read the note.
