@@ -316,7 +316,9 @@ If you want to show a text to all users but not to some, activate the option `re
 
 For example:
 
-`[private role="none" recipient="alice,bob,charlie" reverse=1]We all read this message while Alice, Bob, and Charlie can't read it![/private]`
+```text
+[private role="none" recipient="alice,bob,charlie" reverse=1]We all read this message while Alice, Bob, and Charlie can't read it![/private]
+```
 
 This shortcode will show the text to all users, excluding Alice, Bob, and Charlie (which cannot read the text).
 
@@ -324,13 +326,17 @@ This shortcode will show the text to all users, excluding Alice, Bob, and Charli
 
 You can use the `reverse` option also when using roles. In this case you will not use the `recipient` option, but simply in this way:
 
-`[private role="custom" custom_role="designers" reverse=1]Text for all roles, excluding Designers.[/private]`
+```text
+[private role="custom" custom_role="designers" reverse=1]Text for all roles, excluding Designers.[/private]
+```
 
 With this shortcode, all users will read the private message, while Designers will be excluded. If you define an alternate message with `alt` option, Designers will read the alternate message only.
 
 You can also exclude multiple roles. For example:
 
-`[private role="custom" custom_role="designers, engineers, author" reverse=1 alt="You can't read hidden texts because you are part of Designers and/or Engineers and/or Author roles"]Text for all roles, excluding Designers, Engineers, and Author roles.[/private]`
+```text
+[private role="custom" custom_role="designers, engineers, author" reverse=1 alt="You can't read hidden texts because you are part of Designers and/or Engineers and/or Author roles"]Text for all roles, excluding Designers, Engineers, and Author roles.[/private]
+```
 
 Take note that Administrators will read the hidden text, even if the current Administrator has also one or more of the excluded roles. See the next paragraph for more information and also the [table above](#role-display-a-text-portion-to-a-certain-role).
 
@@ -344,15 +350,23 @@ The Administrator role is a special role in this plugin. This role can always re
 
 For example, let's say that the role Designers has been excluded from reading a hidden text. If an Administrator is reading that page and he has also the Designers role, he will read the hidden text. In the following example, Administrator (which has the Designer role too) can read the hidden text:
 
-`[private role="custom" custom_role="designers" reverse=1]Text for all roles, excluding Designers role.[/private]`
+```text
+[private role="custom" custom_role="designers" reverse=1]Text for all roles, excluding Designers role.[/private]
+```
 
 In the following examples, instead, Administrators cannot read the hidden texts:
 
-`[private role="author-only"]Private note for Author.[/private]`
+```text
+[private role="author-only"]Private note for Author.[/private]
+```
 
-`[private role="none" recipient="john"]Private note for John.[/private]`
+```text
+[private role="none" recipient="john"]Private note for John.[/private]
+```
 
-`[private role="custom-only" custom_role="engineers"]Private note for Engineers role.[/private]`
+```text
+[private role="custom-only" custom_role="engineers"]Private note for Engineers role.[/private]
+```
 
 ### [align] Align style
 
