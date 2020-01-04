@@ -257,7 +257,9 @@ For example:
 
 The option `role=custom` can be used also for the WordPress standard roles, for example:
 
-`[private role="custom" custom_role="author"]Text for role Author.[/private]`
+```text
+[private role="custom" custom_role="author"]Text for role Author.[/private]
+```
 
 In this case, Authors will read the private text, but higher roles (such as Editors) will not read it. It is like using a role-only option. Anyway, Administrators will read it. For more information, see the [paragraph below](#multiple-custom-roles).
 
