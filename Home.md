@@ -8,7 +8,15 @@ The action is performed using a shortcode, for example:
 [private role="administrator"]Text for administrators[/private]
 ```
 
+**Note**
+
+The text of this Wiki is available also in PDF. You can download it from here:
+https://github.com/aldolat/private-content/blob/master/documentation/private-content.pdf
+
+## Table of contents
+
 * [Private Content](#private-content)
+  * [Table of contents](#table-of-contents)
   * [Description](#description)
   * [The shortcode command](#the-shortcode-command)
   * [The shortcode options](#the-shortcode-options)
@@ -21,8 +29,8 @@ The action is performed using a shortcode, for example:
         * [Single custom role](#single-custom-role)
         * [Multiple custom roles](#multiple-custom-roles)
     * [[reverse] Reverse the logic of hiding text](#reverse-reverse-the-logic-of-hiding-text)
-      * [Use of the &quot;reverse&quot; option for single users](#use-of-the-quotreversequot-option-for-single-users)
-      * [Use of the &quot;reverse&quot; option for roles](#use-of-the-quotreversequot-option-for-roles)
+      * [Use of the "reverse" option for single users](#use-of-the-reverse-option-for-single-users)
+      * [Use of the "reverse" option for roles](#use-of-the-reverse-option-for-roles)
     * [The Administrator role](#the-administrator-role)
     * [[align] Align style](#align-align-style)
     * [[alt] Alternate text for excluded users](#alt-alternate-text-for-excluded-users)
