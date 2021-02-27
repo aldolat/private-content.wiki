@@ -8,7 +8,7 @@ The action is performed using a shortcode, for example:
 [private role="administrator"]Text for administrators[/private]
 ```
 
-**Note**
+**A note.**
 
 The text of this Wiki is available also in PDF. You can download it from here:
 https://github.com/aldolat/private-content/blob/master/documentation/private-content.pdf
@@ -70,6 +70,8 @@ As of version 6.1 you can use multiple custom roles. Also Administrators can alw
 
 As of version 6.2 you can use custom IDs and/or classes for the HTML container.
 
+As of version 6.4 you can use the `post-author` and `post-author-only` cases for the `role` option.
+
 ## The shortcode command
 
 The shortcode is `private`:
@@ -117,6 +119,8 @@ Accepted arguments:
 * `none`
 * `custom`
 * `custom-only`
+* `post-author`
+* `post-author-only`
 
 Let's see in detail.
 
@@ -135,6 +139,8 @@ Let's see in detail.
 | **none**                       | When used, it is mandatory to use also the `recipient` option. The hidden text is shown only to users in the `recipient` list. **Administrators cannot read the hidden text.**                      |
 | **custom**                     | When used, it is mandatory to use also the `custom_role` option. The hidden text is shown only to users that have a role in the `custom_role` list. **Administrators can read the hidden text.**    |
 | **custom-only**                | When used, it is mandatory to use also the `custom_role` option. The hidden text is shown only to users that have a role in the `custom_role` list. **Administrators cannot read the hidden text.** |
+| **post-author**                | The hidden text is shown to the author of the post only. **Administrators can read the hidden text.**                                                                                               |
+| **post-author-only**           | The hidden text is shown to the author of the post only. **Administrators cannot read the hidden text.**                                                                                            |
 
 #### Examples
 
@@ -166,6 +172,12 @@ Display this text to Administrators, Editors, Authors, Contributors, and Subscri
 
 ```text
 [private role="subscriber"]Text for Subscribers[/private]
+```
+
+Display this text to the author of the current post:
+
+```text
+[private role="post-author"]Text for author of the post[/private]
 ```
 
 #### Text only for specific roles excluding other roles
@@ -208,6 +220,12 @@ or the equivalent shortcode:
 
 ```text
 [private role="visitor"]Text for Visitors only[/private]
+```
+
+Display this text to the author of the current post only:
+
+```text
+[private role="post-author-only"]Text for author of the post only[/private]
 ```
 
 Display this text to Designers only (Designers is a custom role created by the user):
@@ -366,6 +384,10 @@ In the following examples, instead, Administrators cannot read the hidden texts:
 
 ```text
 [private role="author-only"]Private note for Author.[/private]
+```
+
+```text
+[private role="post-author-only"]Private note for the author of the post.[/private]
 ```
 
 ```text
