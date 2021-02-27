@@ -139,7 +139,7 @@ Let's see in detail.
 | **none**                       | When used, it is mandatory to use also the `recipient` option. The hidden text is shown only to users in the `recipient` list. **Administrators cannot read the hidden text.**                      |
 | **custom**                     | When used, it is mandatory to use also the `custom_role` option. The hidden text is shown only to users that have a role in the `custom_role` list. **Administrators can read the hidden text.**    |
 | **custom-only**                | When used, it is mandatory to use also the `custom_role` option. The hidden text is shown only to users that have a role in the `custom_role` list. **Administrators cannot read the hidden text.** |
-| **post-author**                | The hidden text is shown to the author of the post only. **Administrators can read the hidden text.**                                                                                               |
+| **post-author**                | The hidden text is shown to the author of the post. **Administrators can read the hidden text.**                                                                                               |
 | **post-author-only**           | The hidden text is shown to the author of the post only. **Administrators cannot read the hidden text.**                                                                                            |
 
 #### Examples
