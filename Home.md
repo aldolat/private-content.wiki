@@ -142,6 +142,10 @@ Let's see in detail.
 | **post-author**                | The hidden text is shown to the author of the post. **Administrators can read the hidden text.**                                                                                               |
 | **post-author-only**           | The hidden text is shown to the author of the post only. **Administrators cannot read the hidden text.**                                                                                            |
 
+Here is an image of the cases for the `role` option:
+
+![role-options](https://github.com/aldolat/private-content.latex/blob/master/images/role-option.png)
+
 #### Examples
 
 Display this text to Administrators:
