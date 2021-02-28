@@ -83,7 +83,7 @@ The shortcode is `private`:
 There is another shortcode available `ubn_private`, that can be used in case `private` is already taken by another plugin:
 
 ```text
-[ubn_private {options}]Text[/private]
+[ubn_private {options}]Text[/ubn_private]
 ```
 
 ## The shortcode options
