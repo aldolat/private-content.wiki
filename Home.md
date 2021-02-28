@@ -11,7 +11,7 @@ The action is performed using a shortcode, for example:
 **A note.**
 
 The text of this Wiki is available also in PDF. You can download it from here:
-<https://github.com/aldolat/private-content/blob/master/documentation/private-content.pdf>.
+<https://github.com/aldolat/private-content.latex/blob/master/private-content.pdf>.
 
 ## Table of contents
 
