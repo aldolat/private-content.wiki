@@ -24,6 +24,7 @@ The text of this Wiki is available also in PDF. You can download it from here:
     * [[role] Display a text portion to a certain role](#role-display-a-text-portion-to-a-certain-role)
       * [Examples](#examples)
       * [Text only for specific roles excluding other roles](#text-only-for-specific-roles-excluding-other-roles)
+      * [Publicly display a hidden text when the post author has a certain role](#publicly-display-a-hidden-text-when-the-post-author-has-a-certain-role)
       * [[recipient] Text only for a specific user or multiple users](#recipient-text-only-for-a-specific-user-or-multiple-users)
       * [[custom_role] Display a text portion to a custom role or multiple roles](#custom_role-display-a-text-portion-to-a-custom-role-or-multiple-roles)
         * [Single custom role](#single-custom-role)
@@ -246,6 +247,24 @@ Display this text to Designers only (Designers is a custom role created by the u
 ```text
 [private role="custom-only" custom_role="designers"]Text for Designers only[/private]
 ```
+
+#### Publicly display a hidden text when the post author has a certain role
+
+This is a special case: the hidden text is _publicly_ shown when the author of the post has a certain role. In this case the logic of the behavior is inverted: here the plugin doesn't see the role of who is reading, but the role of the post author. If the author of the post belongs to a certain role, then the hidden text is shown to the public. Obviously the `alt` option is available.
+
+For example:
+
+```text
+[private role="post-author-custom" custom_role="administrator" alt="The author of this post is NOT an administrator, so you can read the alternate text only."]Hidden text.[/private]
+```
+
+With this shortcode, if the post author is an administrator, the hidden text will be shown to the public, otherwise the alternate text will be displayed. If the `alt` option is not used, nothing will be displayed. See the example below:
+
+```text
+[private role="post-author-custom" custom_role="marketing"]Hidden text.[/private]
+```
+
+In this case, if the post author has the `marketing` role, then the hidden text will be displayed. If the post author doesn't have the `marketing` role, nothing will be displayed.
 
 #### [recipient] Text only for a specific user or multiple users
 
