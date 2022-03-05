@@ -121,26 +121,28 @@ Accepted arguments:
 * `custom-only`
 * `post-author`
 * `post-author-only`
+* `post-author-custom`
 
 Let's see in detail.
 
-| Role                           | Result                                                                                                                                                                                              |
-|--------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **administrator**              | The hidden text is shown to Administrators.                                                                                                                                                         |
-| **editor**                     | The hidden text is shown to Editors and Administrators.                                                                                                                                             |
-| **editor-only**                | The hidden text is shown to Editors only.                                                                                                                                                           |
-| **author**                     | The hidden text is shown to Authors, Editors, and Administrators.                                                                                                                                   |
-| **author-only**                | The hidden text is shown to Authors only.                                                                                                                                                           |
-| **contributor**                | The hidden text is shown to Contributors, Authors, Editors, and Administrators.                                                                                                                     |
-| **contributor-only**           | The hidden text is shown to Contributors only.                                                                                                                                                      |
-| **subscriber**                 | The hidden text is shown to Subscribers, Contributors, Authors, Editors, and Administrators.                                                                                                        |
-| **subscriber-only**            | The hidden text is shown to Subscribers only.                                                                                                                                                       |
-| **visitor** / **visitor-only** | The hidden text is shown only to non-logged-in users. **Administrators can read the hidden text.**                                                                                                  |
-| **none**                       | When used, it is mandatory to use also the `recipient` option. The hidden text is shown only to users in the `recipient` list. **Administrators cannot read the hidden text.**                      |
-| **custom**                     | When used, it is mandatory to use also the `custom_role` option. The hidden text is shown only to users that have a role in the `custom_role` list. **Administrators can read the hidden text.**    |
-| **custom-only**                | When used, it is mandatory to use also the `custom_role` option. The hidden text is shown only to users that have a role in the `custom_role` list. **Administrators cannot read the hidden text.** |
-| **post-author**                | The hidden text is shown to the author of the post. **Administrators can read the hidden text.**                                                                                                    |
-| **post-author-only**           | The hidden text is shown to the author of the post only. **Administrators cannot read the hidden text.**                                                                                            |
+| Role                           | Result                                                                                                                                                                                                               |
+|--------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **administrator**              | The hidden text is shown to Administrators.                                                                                                                                                                          |
+| **editor**                     | The hidden text is shown to Editors and Administrators.                                                                                                                                                              |
+| **editor-only**                | The hidden text is shown to Editors only.                                                                                                                                                                            |
+| **author**                     | The hidden text is shown to Authors, Editors, and Administrators.                                                                                                                                                    |
+| **author-only**                | The hidden text is shown to Authors only.                                                                                                                                                                            |
+| **contributor**                | The hidden text is shown to Contributors, Authors, Editors, and Administrators.                                                                                                                                      |
+| **contributor-only**           | The hidden text is shown to Contributors only.                                                                                                                                                                       |
+| **subscriber**                 | The hidden text is shown to Subscribers, Contributors, Authors, Editors, and Administrators.                                                                                                                         |
+| **subscriber-only**            | The hidden text is shown to Subscribers only.                                                                                                                                                                        |
+| **visitor** / **visitor-only** | The hidden text is shown only to non-logged-in users. **Administrators can read the hidden text.**                                                                                                                   |
+| **none**                       | When used, it is mandatory to use also the `recipient` option. The hidden text is shown only to users in the `recipient` list. **Administrators cannot read the hidden text.**                                       |
+| **custom**                     | When used, it is mandatory to use also the `custom_role` option. The hidden text is shown only to users that have a role in the `custom_role` list. **Administrators can read the hidden text.**                     |
+| **custom-only**                | When used, it is mandatory to use also the `custom_role` option. The hidden text is shown only to users that have a role in the `custom_role` list. **Administrators cannot read the hidden text.**                  |
+| **post-author**                | The hidden text is shown to the author of the post. **Administrators can read the hidden text.**                                                                                                                     |
+| **post-author-only**           | The hidden text is shown to the author of the post only. **Administrators cannot read the hidden text.**                                                                                                             |
+| **post-author-custom**         | When used, it is mandatory to use also the `custom_role` option. The hidden text is shown publicly when the author of the post has a role in the `custom_role` list. **Administrators cannot read the hidden text.** |
 
 Here is an image of the cases for the `role` option:
 
@@ -182,6 +184,13 @@ Display this text to the author of the current post:
 
 ```text
 [private role="post-author"]Text for author of the post[/private]
+```
+
+Display this text to everyone when the author of the post has the Marketing
+role:
+
+```text
+[private role="post-author-custom" custom_role="marketing"]Text for everyone.[/private]
 ```
 
 #### Text only for specific roles excluding other roles
@@ -475,7 +484,7 @@ The user of the plugin can add custom classes to the HTML container using the op
 [private class="myclass1, custom-class-2, my_class_3"]Private text.[/private]
 ```
 
-The single class names must be separated by a comma, not by a space. Also, if the class is composed by more words, the words must be separated by a dash or by an underscore, otherwise the words will be considered as separated class names. Only consider that underscores will be changed into a dash, starting from version 6.4.0.
+The single class names must be separated by a comma, not by a space. Also, if the class is composed by more words, the words must be separated by a dash or by an underscore, otherwise the words will be considered as separated class names. Only consider that underscores in login names will be changed into a dash, starting from version 6.4.0.
 
 ## Giving a style to the text generated by Private Content
 
@@ -495,6 +504,7 @@ The text generated by this plugin uses some CSS classes, listed here:
     * `user-only-reverse` - When the `reverse` option is used. This class is always preceded by `user-content` class.
   * `{custom_role}-content` - When used for custom roles. The placeholder `{custom_role}` will be changed into the actual custom role.
 * `{role}-only` - Applied to the text for a specific role. This class is always preceded by `{role}-content` class.
+* `post-author-custom` - Applied to the text when the `post-author-custom` option is used. This class is always followed by `{user_login}-content` and `{custom_role}` class. The placeholders `{user_login}` and `{custom_role}` will be changed into the actual login name and custom role respectively.
 * `{custom-id-names}` - Added when specified by the user.
 * `{custom-class-names}` - Added when specified by the user.
 * `alt-text` - Applied to the alternate text.
